@@ -507,6 +507,54 @@ const CHARACTER_MASTER = [
         ]
     },
     {
+        name: "キャティグラ",
+        baseAtk: 185, baseHp: 155, baseDef: 140, type: "limited",
+        cards: [
+            { name: "攻撃",
+              description: "２凸効果は特殊加算枠に記入してください（要確認）",
+              effects: [{ type: "damage", stat: "atk", hits: 1, powerBonus: 100, tentacleBonus: 0, skills: [10, 12, 14, 16, 18, 20] }]
+            },
+            { name: "防御",
+              effects: [{ type: "shield", stat: "def", hits: 1, powerBonus: 100, tentacleBonus: 0, skills: [10, 12, 14, 16, 18, 20] }]
+            },
+            { name: "業火再燃",
+              description: "生ける炎の獲得量計算用",
+              effects: [{ type: "other1", stat: "atk", hits: 1, powerBonus: 100, tentacleBonus: 0, skills: [40, 80, 120, 160, 200, 240] }]
+            },
+            { name: "終焉の銃声",
+              description: "力の獲得量はその他バフ・デバフ１から計算できます、霊識適性の効果は初期値バフに入力してください",
+              effects: [{ type: "damage", stat: "atk", hits: 2, powerBonus: 100, tentacleBonus: 0, skills: [20, 24, 28, 32, 36, 40] },
+                        { type: "other1", stat: "atk", hits: 1, powerBonus: 100, tentacleBonus: 0, skills: [1, 1.2, 1.4, 1.6, 1.8, 2] }],
+            },
+            { name: "無量のフレア",
+              description: "倍率の増加は初期値バフに、生ける炎の点数分の増加は特殊加算枠に記入してください（要確認）",
+              effects: [{ type: "damage", stat: "atk", hits: 1, powerBonus: 100, tentacleBonus: 0, skills: [35, 42, 49, 56, 63, 70] }]
+            },
+            { name: "世界焼尽の爆炎",
+              description: "生ける炎の獲得量はその他バフ・デバフ１から計算できます、霊識適性の効果は特殊加算枠に記入してください（要確認）",
+              effects: [{ type: "damage", stat: "atk", hits: 1, powerBonus: 100, tentacleBonus: 0, skills: [100, 120, 140, 160, 180, 200] },
+                        { type: "other1", stat: "atk", hits: 1, powerBonus: 100, tentacleBonus: 0, skills: [30, 60, 90, 120, 150, 180] }],
+              awakenOverrides: {
+                  3: {
+                      effects: [{ type: "damage", stat: "atk", hits: 1, powerBonus: 100, tentacleBonus: 0, skills: [100, 120, 140, 160, 180, 200] },
+                                { type: "other1", stat: "atk", hits: 1, powerBonus: 100, tentacleBonus: 0, skills: [60, 120, 180, 240, 300, 360] }],
+                  }
+              }
+            },
+            { name: "万象融和の真理（極限解放）",
+              description: "生ける炎の獲得量はその他バフ・デバフ１から計算できます、霊識適性の効果は特殊加算枠に記入してください（要確認）",
+              effects: [{ type: "damage", stat: "atk", hits: 1, powerBonus: 100, tentacleBonus: 0, skills: [300, 360, 420, 480, 560, 600] },
+                        { type: "other1", stat: "atk", hits: 1, powerBonus: 100, tentacleBonus: 0, skills: [30, 60, 90, 120, 150, 180] }],
+              awakenOverrides: {
+                  3: {
+                      effects: [{ type: "damage", stat: "atk", hits: 1, powerBonus: 100, tentacleBonus: 0, skills: [300, 360, 420, 480, 560, 600] },
+                                { type: "other1", stat: "atk", hits: 1, powerBonus: 100, tentacleBonus: 0, skills: [60, 120, 180, 240, 300, 360] }],
+                  }
+              }
+            }
+        ]
+    },
+    {
         name: "シレスト",
         baseAtk: 95, baseHp: 100, baseDef: 100, type: "standard",
         cards: [
@@ -1528,7 +1576,7 @@ const CHARACTER_MASTER = [
               description: "1凸効果は初期値バフに記入してください",
               effects: [{ type: "damage", stat: "atk", hits: 3, powerBonus: 100, tentacleBonus: 0, skills: [50, 60, 70, 80, 90, 100] }]
             },
-            { name: "星辰の鎮静",
+            { name: "精神の鎮静",
               description: "力の減少はその他バフ・デバフ１から計算できます、1凸効果は初期値バフに記入してください",
               effects: [{ type: "heal", stat: "con", hits: 1, powerBonus: 100, tentacleBonus: 0, skills: [15, 18, 21, 24, 27, 30] },
                         { type: "other1", stat: "def", hits: 1, powerBonus: 100, tentacleBonus: 0, skills: [4, 4.8, 5.6, 6.4, 7.2, 8] }]
