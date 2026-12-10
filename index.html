@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>忘却前夜 ダメージ・効果計算ツール v0.7.1</title>
+    <title>忘却前夜 ダメージ・効果計算ツール v0.7.2</title>
 
     <script src="charData.js"></script>
 
@@ -438,7 +438,7 @@
 
 <div class="container">
     <header>
-        <h1>忘却前夜 ダメージ・効果計算ツール v0.7.1</h1>
+        <h1>忘却前夜 ダメージ・効果計算ツール v0.7.2</h1>
         <p>触腕ダメージは不完全</p>
     </header>
 
@@ -762,6 +762,7 @@
                 更新履歴
             </div>
             <ul class="history-list">
+              <li><span class="history-date">v0.7.2:キャティグラのデータを追加、能力調整・新規霊識適性などに対応、ステータス表記など文言の微修正</span></li>
               <li><span class="history-date">v0.7.1:ドゥルセインのデータを追加、能力調整・新規霊識適性などに対応</span></li>
               <li><span class="history-date">v0.7:初期値バフの計算式を修正</span></li>
               <li><span class="history-date">v0.6.2:カストルのデータを追加、能力調整・新規霊識適性などに対応</span></li>
@@ -952,23 +953,23 @@ function handleEffectTypeChange() {
     }
 
     if (isTentacle) {
-        statLabel.innerText = "覚醒体のATK (触腕時は適用外)";
+        statLabel.innerText = "覚醒体の攻撃 (触腕時は適用外)";
         powerLabel.innerText = "(D) 力 (触腕時は適用外)";
         powerBonusLabel.innerText = "力ボーナス（通常は100％）";
     } else if (effectType === 'damage') {
-        statLabel.innerText = "覚醒体のATK（もしくは参照するステータス）";
+        statLabel.innerText = "覚醒体の攻撃（もしくは参照するステータス）";
         powerLabel.innerText = "(D) 力";
         powerBonusLabel.innerText = "力ボーナス（通常は100％）";
     } else if (effectType === 'shield') {
-        statLabel.innerText = "覚醒体のDEF（もしくは参照するステータス）";
+        statLabel.innerText = "覚醒体の防御力（もしくは参照するステータス）";
         powerLabel.innerText = "(D) 警戒";
         powerBonusLabel.innerText = "警戒ボーナス（通常は100％）"; // ★ここを動的に変更
     } else if (effectType === 'heal') {
-        statLabel.innerText = "覚醒体のCON（もしくは参照するステータス）";
+        statLabel.innerText = "覚醒体の体力（もしくは参照するステータス）";
         powerLabel.innerText = "(D) 固定値変動";
         powerBonusLabel.innerText = "固定値ボーナス（通常は100％）";
     } else if (effectType === 'damage') {
-        statLabel.innerText = "覚醒体のATK（もしくは参照するステータス）";
+        statLabel.innerText = "覚醒体の攻撃（もしくは参照するステータス）";
         powerLabel.innerText = "(D) 固定値変動";
         powerBonusLabel.innerText = "固定値ボーナス（通常は100％）";
     } else {
@@ -1059,7 +1060,7 @@ function handleEffectTypeChange() {
                     formulaText = "触腕ダメージは1.1サブカテゴリ内の手動計算値を優先します";
                 } else if (currentEff.stat === 'con') {
                     baseStatValue = Math.ceil(char.baseHp * (level + gpotential * 2 + levelModifier) / 100);
-                    formulaText = `CON式: 基礎${char.baseHp} × (${level} + ${gpotential} × 2 + ${levelModifier}) / 100 = ${baseStatValue}`;
+                    formulaText = `計算式: 基礎${char.baseHp} × (${level} + ${gpotential} × 2 + ${levelModifier}) / 100 = ${baseStatValue}`;
                     if (isDeepPhantom === 1) {
                         formulaText += `\n強化覚醒体: ${baseStatValue} `;
                         baseStatValue = Math.ceil(baseStatValue * 1.5);
@@ -1071,7 +1072,7 @@ function handleEffectTypeChange() {
                     }
                 } else if (currentEff.stat === 'def') {
                     baseStatValue = Math.ceil(char.baseDef * (level + gpotential * 2 + levelModifier) / 100);
-                    formulaText = `DEF式: 基礎${char.baseDef} × (${level} + ${gpotential} × 2 + ${levelModifier}) / 100 = ${baseStatValue}`;
+                    formulaText = `計算式: 基礎${char.baseDef} × (${level} + ${gpotential} × 2 + ${levelModifier}) / 100 = ${baseStatValue}`;
                     if (isDeepPhantom === 1) {
                         formulaText += `\n強化覚醒体: ${baseStatValue} `;
                         baseStatValue = Math.ceil(baseStatValue * 1.5);
@@ -1083,7 +1084,7 @@ function handleEffectTypeChange() {
                     }
                 } else {
                     baseStatValue = Math.ceil(char.baseAtk * (level + gpotential * 2 + levelModifier) / 100);
-                    formulaText = `ATK式: 基礎${char.baseAtk} × (${level} + ${gpotential} × 2 + ${levelModifier}) / 100 = ${baseStatValue}`;
+                    formulaText = `計算式: 基礎${char.baseAtk} × (${level} + ${gpotential} × 2 + ${levelModifier}) / 100 = ${baseStatValue}`;
                     if (isDeepPhantom === 1) {
                         formulaText += `\n強化覚醒体: ${baseStatValue} `;
                         baseStatValue = Math.ceil(baseStatValue * 1.5);
