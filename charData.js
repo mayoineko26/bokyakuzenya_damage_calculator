@@ -159,17 +159,18 @@ const CHARACTER_MASTER = [
               effects: [{ type: "shield", stat: "def", hits: 1, powerBonus: 100, tentacleBonus: 0, skills: [10, 12, 14, 16, 18, 20] }]
             },
             { name: "夜の波",
-              effects: [{ type: "damage", stat: "atk", hits: 1, powerBonus: 100, tentacleBonus: 0, skills: [30, 36, 42, 48, 54, 60] }]
+              description: "霊識適性の効果は初期値バフに記入してください",
+              effects: [{ type: "damage", stat: "atk", hits: 1, powerBonus: 100, tentacleBonus: 0, skills: [45, 54, 63, 72, 81, 90] }]
             },
             { name: "弔いの鐘の音",
               effects: [{ type: "poison", stat: "atk", hits: 1, powerBonus: 100, tentacleBonus: 0, skills: [30, 36, 42, 48, 54, 60] }]
             },
             { name: "自我の葬儀",
-              description: "3凸効果は初期値バフに記入してください",
+              description: "3凸効果、霊識適性の効果は初期値バフに記入してください",
               effects: [{ type: "poison", stat: "atk", hits: 1, powerBonus: 100, tentacleBonus: 0, skills: [35, 42, 49, 56, 63, 70] }]
             },
             { name: "永久の深海葬儀（極限解放）",
-              description: "3凸効果は初期値バフに記入してください",
+              description: "3凸効果、霊識適性の効果は初期値バフに記入してください",
               effects: [{ type: "poison", stat: "atk", hits: 1, powerBonus: 100, tentacleBonus: 0, skills: [35, 42, 49, 56, 63, 70] }]
             }
         ]
@@ -569,7 +570,7 @@ const CHARACTER_MASTER = [
               effects: [{ type: "other1", stat: "con", hits: 1, powerBonus: 100, tentacleBonus: 0, skills: [10, 12, 14, 16, 18, 20] }]
             },
             { name: "永遠の幻影",
-              description: "3凸効果は初期値バフに記入してください",
+              description: "3凸効果、霊識適性の効果は初期値バフに記入してください",
               effects: [{ type: "tentacle", stat: "atk", hits: 1, powerBonus: 100, tentacleBonus: 0, skills: [50, 50, 50, 50, 50, 50] },
                         { type: "other1", stat: "con", hits: 1, powerBonus: 100, tentacleBonus: 0, skills: [30, 36, 42, 48, 54, 60] }]
             },
@@ -937,7 +938,7 @@ const CHARACTER_MASTER = [
                 }
             },
             { name: "叫べ、血よ！",
-              description: "1凸効果は初期値バフに記入してください（100％）",
+              description: "1凸効果、霊識適性の効果は初期値バフに記入してください（100％）",
               effects: [{ type: "damage", stat: "atk", hits: 1, powerBonus: 100, tentacleBonus: 0, skills: [20, 24, 28, 32, 36, 40] },
                         { type: "other1", stat: "atk", hits: 1, powerBonus: 100, tentacleBonus: 0, skills: [1, 1.2, 1.4, 1.6, 1.8, 2] }]
             },
@@ -1188,7 +1189,7 @@ const CHARACTER_MASTER = [
               effects: [{ type: "shield", stat: "def", hits: 1, powerBonus: 100, tentacleBonus: 0, skills: [10, 12, 14, 16, 18, 20] }]
             },
             { name: "血脂爛漫",
-              description: "1凸効果は初期値バフに記入してください、3凸効果は固定値の加算に記入してください（要検証）",
+              description: "1凸効果、霊識適性の効果は初期値バフに記入してください、3凸効果は固定値の加算に記入してください（要検証）",
               effects: [{ type: "other1", stat: "atk", hits: 1, powerBonus: 100, tentacleBonus: 0, skills: [50, 100, 150, 200, 250, 300] }]
             },
             { name: "沙耶の唄",
@@ -1309,12 +1310,14 @@ const CHARACTER_MASTER = [
               effects: [{ type: "other1", stat: "atk", hits: 1, powerBonus: 100, tentacleBonus: 0, skills: [6, 7.2, 8.4, 9.6, 10.8, 12] }]
             },
             { name: "星の極光",
-              description: "3凸効果、跳躍効果は初期値バフに記入してください（要検証）",
-              effects: [{ type: "other1", stat: "atk", hits: 1, powerBonus: 100, tentacleBonus: 0, skills: [6, 7.2, 8.4, 9.6, 10.8, 12] }]
+              description: "力の獲得はその他バフ・デバフ１から、浸食はその他バフ・デバフ２から計算できます。3凸、霊識適性の効果は初期値バフに記入してください（要検証）",
+              effects: [{ type: "other1", stat: "atk", hits: 1, powerBonus: 100, tentacleBonus: 0, skills: [9, 10.8, 12.6, 14.4, 16.2, 18] },
+                        { type: "other2", stat: "atk", hits: 1, powerBonus: 100, tentacleBonus: 0, skills: [40, 80, 120, 160, 200, 240] }]
             },
             { name: "宇宙を貫く音律",
-              description: "3凸効果、跳躍効果は初期値バフに記入してください（要検証）",
-              effects: [{ type: "other1", stat: "atk", hits: 1, powerBonus: 100, tentacleBonus: 0, skills: [6, 7.2, 8.4, 9.6, 10.8, 12] }]
+              description: "力の獲得はその他バフ・デバフ１から、浸食はその他バフ・デバフ２から計算できます。3凸、霊識適性の効果は初期値バフに記入してください（要検証）",
+              effects: [{ type: "other1", stat: "atk", hits: 1, powerBonus: 100, tentacleBonus: 0, skills: [9, 10.8, 12.6, 14.4, 16.2, 18] },
+                        { type: "other2", stat: "atk", hits: 1, powerBonus: 100, tentacleBonus: 0, skills: [40, 80, 120, 160, 200, 240] }]
             }
         ]
     },
